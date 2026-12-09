@@ -25,7 +25,6 @@ namespace local_mauticsync;
  * @covers     \local_mauticsync\observer
  */
 final class observer_test extends \advanced_testcase {
-
     public function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();

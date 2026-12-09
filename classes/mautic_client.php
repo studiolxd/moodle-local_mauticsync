@@ -27,7 +27,6 @@ namespace local_mauticsync;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mautic_client {
-
     /** @var string Mautic instance base URL. */
     private string $baseurl;
 
@@ -109,8 +108,13 @@ class mautic_client {
         $code = (int) ($curl->get_info()['http_code'] ?? 0);
 
         if ($code >= 400) {
-            throw new \moodle_exception('mautic_api_error', 'local_mauticsync', '', null,
-                'GET segments failed: HTTP ' . $code . ' :: ' . $resp);
+            throw new \moodle_exception(
+                'mautic_api_error',
+                'local_mauticsync',
+                '',
+                null,
+                'GET segments failed: HTTP ' . $code . ' :: ' . $resp
+            );
         }
 
         $json = json_decode($resp, true) ?: [];
@@ -176,15 +180,25 @@ class mautic_client {
 
         $code = (int)($curl->get_info()['http_code'] ?? 0);
         if ($code >= 400) {
-            throw new \moodle_exception('mautic_api_error', 'local_mauticsync', '', null,
-                'Create contact failed: HTTP ' . $code . ' :: ' . $resp);
+            throw new \moodle_exception(
+                'mautic_api_error',
+                'local_mauticsync',
+                '',
+                null,
+                'Create contact failed: HTTP ' . $code . ' :: ' . $resp
+            );
         }
 
         $json = json_decode($resp, true) ?: [];
         $id = $json['contact']['id'] ?? null;
         if (!is_numeric($id)) {
-            throw new \moodle_exception('mautic_api_error', 'local_mauticsync', '', null,
-                'Could not extract contact.id from Mautic response');
+            throw new \moodle_exception(
+                'mautic_api_error',
+                'local_mauticsync',
+                '',
+                null,
+                'Could not extract contact.id from Mautic response'
+            );
         }
 
         return (int)$id;
@@ -205,8 +219,13 @@ class mautic_client {
 
         $code = (int)($curl->get_info()['http_code'] ?? 0);
         if ($code >= 400) {
-            throw new \moodle_exception('mautic_api_error', 'local_mauticsync', '', null,
-                'Add to segment failed: HTTP ' . $code . ' :: ' . $resp);
+            throw new \moodle_exception(
+                'mautic_api_error',
+                'local_mauticsync',
+                '',
+                null,
+                'Add to segment failed: HTTP ' . $code . ' :: ' . $resp
+            );
         }
     }
 }

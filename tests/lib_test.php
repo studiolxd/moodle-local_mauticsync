@@ -31,7 +31,6 @@ require_once($CFG->dirroot . '/local/mauticsync/lib.php');
  * @covers     ::local_mauticsync_post_signup_requests
  */
 final class lib_test extends \advanced_testcase {
-
     public function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();

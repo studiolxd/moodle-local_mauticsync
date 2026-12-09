@@ -27,7 +27,6 @@ namespace local_mauticsync;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class observer {
-
     /** @var int Maximum age in seconds for session opt-in data to be considered valid. */
     private const OPTIN_MAX_AGE = 300;
 
