@@ -120,6 +120,12 @@ final class observer_test extends \advanced_testcase {
         // The observer should catch it and still clear the session.
         $user = $this->getDataGenerator()->create_user(['email' => $email]);
 
+        // The failure is reported for developers, not thrown.
+        foreach ($this->getDebuggingMessages() as $debugging) {
+            $this->assertStringContainsString('Mautic sync failed', $debugging->message);
+        }
+        $this->resetDebugging();
+
         // Session data should be consumed regardless of API failure.
         $this->assertFalse(isset($SESSION->mauticsync_signup_optin));
     }
