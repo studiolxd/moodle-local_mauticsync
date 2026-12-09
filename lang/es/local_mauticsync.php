@@ -25,28 +25,21 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Mautic sincronización';
-
-$string['signup_optin_label'] = 'Quiero recibir comunicaciones de marketing por email (puedo darme de baja cuando quiera).';
-
-$string['mautic_baseurl'] = 'URL base de Mautic';
-$string['mautic_baseurl_desc'] = 'Ejemplo: https://marketing.studiolxd.com (sin barra final).';
-
-$string['mautic_user'] = 'Usuario de la API de Mautic';
-$string['mautic_user_desc'] = 'Usuario para autenticación Basic Auth.';
-
-$string['mautic_pass'] = 'Contraseña de la API de Mautic';
-$string['mautic_pass_desc'] = 'Contraseña para autenticación Basic Auth.';
-
-$string['marketing_segment_id'] = 'Segmento de marketing';
-$string['marketing_segment_id_desc'] = 'Segmento de Mautic al que se añadirá el contacto cuando marque el consentimiento (p. ej., "Newsletter").';
-
-$string['choose'] = 'Seleccione';
-$string['save_credentials_first'] = 'Primero guarde la URL de Mautic, el usuario y la contraseña de la API, y luego recargue esta página para seleccionar el segmento de marketing.';
 $string['api_connection_error'] = 'Error de conexión con la API de Mautic';
 $string['api_connection_error_desc'] = 'No se pudo conectar con la API de Mautic: {$a}. Verifique sus credenciales e intente de nuevo.';
+$string['choose'] = 'Seleccione';
+$string['marketing_segment_id'] = 'Segmento de marketing';
+$string['marketing_segment_id_desc'] = 'Segmento de Mautic al que se añadirá el contacto cuando marque el consentimiento (p. ej., "Newsletter").';
 $string['mautic_api_error'] = 'Se produjo un error al comunicarse con la API de Mautic.';
-
+$string['mautic_baseurl'] = 'URL base de Mautic';
+$string['mautic_baseurl_desc'] = 'Ejemplo: https://marketing.studiolxd.com (sin barra final).';
+$string['mautic_pass'] = 'Contraseña de la API de Mautic';
+$string['mautic_pass_desc'] = 'Contraseña para autenticación Basic Auth.';
+$string['mautic_user'] = 'Usuario de la API de Mautic';
+$string['mautic_user_desc'] = 'Usuario para autenticación Basic Auth.';
+$string['pluginname'] = 'Mautic sincronización';
 $string['privacy:metadata'] = 'El plugin Mautic sync envía datos de usuario a una instancia externa de Mautic CRM con fines de marketing.';
 $string['privacy:metadata:email'] = 'La dirección de correo electrónico del usuario se envía a Mautic para crear o identificar un contacto.';
 $string['privacy:metadata:ip'] = 'La dirección IP del usuario se envía a Mautic para el registro de consentimiento RGPD.';
+$string['save_credentials_first'] = 'Primero guarde la URL de Mautic, el usuario y la contraseña de la API, y luego recargue esta página para seleccionar el segmento de marketing.';
+$string['signup_optin_label'] = 'Quiero recibir comunicaciones de marketing por email (puedo darme de baja cuando quiera).';
