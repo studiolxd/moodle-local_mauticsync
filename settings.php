@@ -50,45 +50,49 @@ if ($hassiteconfig) {
         ''
     ));
 
-    // Dynamic select: marketing segment from Mautic API.
-    $baseurl = get_config('local_mauticsync', 'mautic_baseurl');
-    $user    = get_config('local_mauticsync', 'mautic_user');
-    $pass    = get_config('local_mauticsync', 'mautic_pass');
+    // The API is only called when the settings page itself is shown, not each time
+    // the admin tree is built (that happens on almost every page an administrator visits).
+    if ($ADMIN->fulltree) {
+        // Dynamic select: marketing segment from Mautic API.
+        $baseurl = get_config('local_mauticsync', 'mautic_baseurl');
+        $user    = get_config('local_mauticsync', 'mautic_user');
+        $pass    = get_config('local_mauticsync', 'mautic_pass');
 
-    if ($baseurl && $user && $pass) {
-        try {
-            $client = new \local_mauticsync\mautic_client();
+        if ($baseurl && $user && $pass) {
+            try {
+                $client = new \local_mauticsync\mautic_client();
 
-            $segments = $client->get_segments();
-            $segmentchoices = ['' => get_string('choose', 'local_mauticsync')];
-            foreach ($segments as $segment) {
-                $id = $segment['id'] ?? '';
-                $name = $segment['name'] ?? '';
-                if ($id !== '' && $name !== '') {
-                    $segmentchoices[$id] = $name;
+                $segments = $client->get_segments();
+                $segmentchoices = ['' => get_string('choose', 'local_mauticsync')];
+                foreach ($segments as $segment) {
+                    $id = $segment['id'] ?? '';
+                    $name = $segment['name'] ?? '';
+                    if ($id !== '' && $name !== '') {
+                        $segmentchoices[$id] = $name;
+                    }
                 }
-            }
 
-            $settings->add(new admin_setting_configselect(
-                'local_mauticsync/marketing_segment_id',
-                get_string('marketing_segment_id', 'local_mauticsync'),
-                get_string('marketing_segment_id_desc', 'local_mauticsync'),
-                '',
-                $segmentchoices
-            ));
-        } catch (\Throwable $e) {
+                $settings->add(new admin_setting_configselect(
+                    'local_mauticsync/marketing_segment_id',
+                    get_string('marketing_segment_id', 'local_mauticsync'),
+                    get_string('marketing_segment_id_desc', 'local_mauticsync'),
+                    '',
+                    $segmentchoices
+                ));
+            } catch (\Throwable $e) {
+                $settings->add(new admin_setting_description(
+                    'local_mauticsync/api_error',
+                    get_string('api_connection_error', 'local_mauticsync'),
+                    get_string('api_connection_error_desc', 'local_mauticsync', $e->getMessage())
+                ));
+            }
+        } else {
             $settings->add(new admin_setting_description(
-                'local_mauticsync/api_error',
-                get_string('api_connection_error', 'local_mauticsync'),
-                get_string('api_connection_error_desc', 'local_mauticsync', $e->getMessage())
+                'local_mauticsync/save_credentials_first',
+                '',
+                get_string('save_credentials_first', 'local_mauticsync')
             ));
         }
-    } else {
-        $settings->add(new admin_setting_description(
-            'local_mauticsync/save_credentials_first',
-            '',
-            get_string('save_credentials_first', 'local_mauticsync')
-        ));
     }
 
     $ADMIN->add('localplugins', $settings);
